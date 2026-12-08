@@ -1,0 +1,13 @@
+{
+  "name": "healing-stones-registration",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free rigid point-cloud registration demo and benchmark for the Healing Stones pipeline",
+  "scripts": {
+    "test": "node --test docs/registration.test.mjs",
+    "bench": "node bench/basin.mjs",
+    "bench:quick": "node bench/basin.mjs --quick",
+    "demo": "node bench/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

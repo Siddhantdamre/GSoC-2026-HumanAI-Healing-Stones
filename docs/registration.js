@@ -258,7 +258,10 @@ export function icp(src, grid, init = IDENTITY, { iters = 50, trim = 0.9, tol = 
     rms = Math.sqrt(keep.reduce((s, x) => s + x[2], 0) / keep.length);
     history.push(rms);
     if (onStep) onStep(T, rms, it);
-    if (prev - rms < tol) break;
+    // Stop when RMS stops changing. Not "stopped decreasing": a linearised
+    // point-to-plane step can raise point-to-point RMS early on, and stopping
+    // there leaves the fragment stuck a few degrees off.
+    if (Math.abs(prev - rms) < tol) break;
     prev = rms;
     const P = keep.map((x) => moved[x[0]]), Q = keep.map((x) => grid.points[x[1]]);
     const step = mode === "plane" && targetNormals
