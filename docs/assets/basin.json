@@ -1,0 +1,80 @@
+{
+  "setup": {
+    "angles": [
+      0,
+      15,
+      30,
+      60,
+      90,
+      135,
+      180
+    ],
+    "stones": 3,
+    "fragmentsPerStone": 6,
+    "noiseSigma": 0.005,
+    "pointsPerStone": 2400,
+    "success": {
+      "rotDeg": 5,
+      "trans": 0.05
+    },
+    "node": "v24.19.0"
+  },
+  "methods": [
+    {
+      "name": "ICP point-to-point",
+      "successRate": [
+        0.833,
+        0.667,
+        0.222,
+        0.056,
+        0,
+        0,
+        0
+      ],
+      "trialsPerAngle": 18,
+      "medianMs": 147
+    },
+    {
+      "name": "ICP point-to-plane",
+      "successRate": [
+        0.833,
+        0.556,
+        0.444,
+        0.167,
+        0.056,
+        0,
+        0
+      ],
+      "trialsPerAngle": 18,
+      "medianMs": 55
+    },
+    {
+      "name": "Local-shape descriptors + RANSAC + ICP",
+      "successRate": [
+        0.389,
+        0.222,
+        0.167,
+        0.167,
+        0.222,
+        0.111,
+        0.167
+      ],
+      "trialsPerAngle": 18,
+      "medianMs": 253
+    },
+    {
+      "name": "Point-pair features + ICP",
+      "successRate": [
+        0.944,
+        0.833,
+        0.833,
+        0.556,
+        0.778,
+        0.667,
+        0.778
+      ],
+      "trialsPerAngle": 18,
+      "medianMs": 3230
+    }
+  ]
+}
