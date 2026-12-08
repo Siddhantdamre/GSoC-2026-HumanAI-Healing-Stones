@@ -4,27 +4,45 @@
 [![Portfolio Guide](https://img.shields.io/badge/Portfolio-context-0969DA?style=for-the-badge&logo=github)](https://github.com/Siddhantdamre/Siddhantdamre/blob/main/PORTFOLIO.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This project explores AI-assisted reconstruction of fragmented cultural artifacts. It combines synthetic fracture generation, point-cloud learning, and classical geometric alignment to reconstruct Mayan stone fragments from noisy 3D data.
+AI-assisted reconstruction of fragmented Mayan stone artifacts: synthetic fracture generation, a PointNet-style registration model, and classical geometric alignment (FPFH + RANSAC, then ICP) on large, noisy `.PLY` scans.
 
-![Training loss curve](models/training_loss_curve.png)
+## Headline: when does a fragment need a global matching stage?
 
-## Recruiter Quick Look
+The [live demo](https://siddhantdamre.github.io/GSoC-2026-HumanAI-Healing-Stones/) scrambles a fragment and runs a real registration algorithm on it in your browser. The table below is the benchmark behind it: success rate by how far the fragment starts from its true pose.
 
-| What to check | Why it matters |
-| --- | --- |
-| [Live surface](https://siddhantdamre.github.io/GSoC-2026-HumanAI-Healing-Stones/) | Visual overview of the reconstruction workflow. |
-| `src/augment_data.py` | Synthetic data generation and shattering pipeline. |
-| `src/train_model.py` | PyTorch training loop for point-cloud registration. |
-| `src/align_fragments.py` | Hybrid RANSAC + ICP geometric alignment path. |
-| `models/training_loss_curve.png` | Evidence of training behavior and experiment tracking. |
-| `src/generate_demo_alignment.py` | Dependency-free synthetic fixture generator for the live browser demo. |
-| `docs/assets/demo_alignment.json` | Small generated point-cloud fixture used by the GitHub Pages viewer. |
+| Method | 0° | 15° | 30° | 60° | 90° | 135° | 180° | Median time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ICP point-to-point | 83% | 67% | 22% | 6% | 0% | 0% | 0% | 167 ms |
+| ICP point-to-plane | 94% | 67% | 78% | 56% | 39% | 0% | 0% | 152 ms |
+| Local-shape descriptors + RANSAC + ICP | 50% | 44% | 33% | 33% | 39% | 11% | 17% | 427 ms |
+| **Point-pair features + ICP** | **100%** | **83%** | **89%** | **78%** | **78%** | **78%** | **83%** | 2874 ms |
 
-## Problem
+18 trials per cell (3 synthetic stones × 6 fragments), Gaussian noise σ = 0.005 on a stone of radius ≈ 1. Success = rotation error < 5° and centroid error < 0.05. Source: [`docs/assets/basin.json`](docs/assets/basin.json), produced by `npm run bench`. Timings come from one machine (Node 24).
 
-Archaeological fragments are hard to align because surfaces are damaged, scans are large, and matching by decoration alone can be unreliable. This project treats reconstruction as a hybrid problem: learn useful rigid-body transformations, then refine with geometry-aware alignment.
+**What it shows.** ICP alone degrades quickly past 30° of initial rotation and never succeeds from 135° or more, which is why a global stage exists. Point-pair features keep the success rate between 78% and 100% at every angle, for about 20× the time. The simple descriptor + RANSAC stage is *worse* than doing nothing at small angles (50% vs 94% at 0°): a global stage that can only fail is not free.
 
-## Pipeline
+**A bug the benchmark caught.** The first run reported point-to-plane ICP at 17% success from 60° and 6% from 90°. The cause was the stopping rule: it halted as soon as RMS rose for one iteration, which a linearised point-to-plane step can do early on. With the rule changed to stop when RMS stops *changing*, the same trials give 56% and 39%. Both versions are in the git history (`bench:` baseline commit, then the `fix(icp):` commit), and re-running the old engine reproduces the old numbers exactly.
+
+## Quickstart (Node 20+, no install step)
+
+```bash
+npm test             # 9 tests: solver, nearest-neighbour index, ICP, global stage, determinism
+npm run demo         # serves docs/ at http://localhost:8080 (the live demo, offline)
+npm run bench:quick  # 1 stone, 3 angles, ~1.5 min
+npm run bench        # full table above, ~10 min, rewrites docs/assets/basin.json
+```
+
+There are no dependencies to install. The engine is one file, [`docs/registration.js`](docs/registration.js) (about 480 lines): Horn's closed-form rotation, a Jacobi eigen-solver, a spatial-hash nearest-neighbour index, point-to-point and point-to-plane ICP, local-shape descriptors with RANSAC, and point-pair features.
+
+## Limitations (read before citing a number)
+
+- **Synthetic, not the Mayan scans.** Fragments are Voronoi patches of a bumpy anisotropic ellipsoid of 2400 points, not real fracture surfaces. Real scans are larger, noisier and partly eroded.
+- **Each fragment is registered against the complete reference surface.** Assembling fragments against *each other* with no reference, which is the actual reconstruction problem, is not attempted in the browser engine.
+- **Not the Open3D pipeline.** `docs/registration.js` is a small re-implementation of the same idea, so the table says how the *method family* behaves. It does not say how `src/align_fragments.py` performs. Its local-shape descriptor is much simpler than FPFH.
+- **Small cells.** 18 trials per cell, so one trial moves a rate by 5.6 points.
+- **Known failure kept as a test.** On the flattest fragment, point-to-plane ICP settles a few degrees off where point-to-point recovers it exactly (`docs/registration.test.mjs`).
+
+## Full pipeline (Python, Open3D, PyTorch)
 
 ```mermaid
 flowchart LR
@@ -37,90 +55,28 @@ flowchart LR
     G --> H[Aligned reconstruction]
 ```
 
-## Key Features
-
-- Synthetic fragment generation with random SE(3) transforms.
-- PointNet-style registration model using stable 6D rotation representation.
-- Curvature-aware fracture edge processing to focus on useful alignment geometry.
-- Hybrid global RANSAC and local ICP refinement.
-- Memory-conscious processing for large `.PLY` scans.
-
-## Results Snapshot
-
-| Metric | Current result |
-| --- | --- |
-| Training convergence | Loss reduced from 156M to 1.6M over 100 epochs. |
-| Synthetic inference | Mean absolute error around 3.67 on test fragments. |
-| Scalability target | Large point clouds handled through voxel-based decimation. |
-
-## Project Structure
-
 | Path | Purpose |
 | --- | --- |
-| `src/augment_data.py` | Procedural shattering and synthetic dataset generation. |
-| `src/train_model.py` | PyTorch model training. |
+| `src/augment_data.py` | Procedural shattering and synthetic dataset generation (random SE(3) transforms). |
+| `src/train_model.py` | PointNet-style registration model with a 6D rotation representation. |
 | `src/evaluate.py` | Evaluation and metrics. |
-| `src/align_fragments.py` | FPFH, RANSAC, and ICP alignment engine. |
-| `src/view_assembly.py` | Color-coded multi-fragment visualization. |
+| `src/align_fragments.py` | FPFH, RANSAC and ICP alignment engine. |
+| `src/view_assembly.py` | Colour-coded multi-fragment visualisation. |
 | `run_all_pipeline.bat` | Windows orchestration script for the full pipeline. |
-
-## Run Locally
-
-Install the main dependencies:
 
 ```bash
 pip install -r requirements.txt
+run_all_pipeline.bat          # Windows
+python src/view_assembly.py   # visualise an assembly
 ```
 
-### Lightweight browser demo
+**Training record.** [`models/loss_history.json`](models/loss_history.json) holds 100 epochs of training loss: 156.1M at epoch 1, a minimum of 1.58M at epoch 88, and 2.65M at epoch 100 ([curve](models/training_loss_curve.png)). The earlier README also quoted a "mean absolute error around 3.67" on test fragments. No file in the repository backs that number (evaluation outputs are gitignored), so it is not repeated here. Re-run `python src/evaluate.py` and commit its output to restore it.
 
-Generate the tiny synthetic alignment fixture used by the live demo:
+The Python pipeline was not re-run during the latest update.
 
-```bash
-python src/generate_demo_alignment.py
-```
+## Older fixture
 
-This writes:
-
-- `docs/assets/demo_alignment.json` for the browser viewer.
-- `examples/demo_alignment_report.json` for the compact metrics report.
-
-Serve the static demo locally:
-
-```bash
-python -m http.server 8080 -d docs
-```
-
-Then open:
-
-```text
-http://localhost:8080
-```
-
-### Full scan pipeline
-
-Run the pipeline on Windows:
-
-```bash
-run_all_pipeline.bat
-```
-
-Visualize an assembly:
-
-```bash
-python src/view_assembly.py
-```
-
-## Current Demo State
-
-The GitHub Pages surface now includes a data-backed synthetic fragment viewer with scrambled, aligned, and target states. It is intentionally lightweight so reviewers can inspect the reconstruction idea before installing Open3D or downloading large scans.
-
-## Roadmap
-
-- Replace the synthetic browser fixture with exported PLY-derived model outputs.
-- Add screenshots/GIFs of the reconstruction process.
-- Add a small PLY sample dataset for reproducible review.
-- Add a notebook that runs a tiny end-to-end pipeline without large scans.
+`src/generate_demo_alignment.py` writes `docs/assets/demo_alignment.json`, which the previous demo page displayed. Its "aligned" state is the ground-truth inverse transform plus synthetic noise, so it illustrates the idea but measures nothing. The live demo replaced it, and the file is kept for reference.
 
 ## License
 

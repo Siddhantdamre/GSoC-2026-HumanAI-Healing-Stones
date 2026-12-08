@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  registration:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Benchmark smoke test (1 stone, 3 angles)
+        run: npm run bench:quick

@@ -17,6 +17,7 @@ Goal: make the 3D artifact reconstruction pipeline visually inspectable in the b
 | Done | Add a browser viewer with scrambled/aligned/target fragment states. | Makes the project immediately visual. |
 | Done | Add a tiny synthetic sample artifact under `docs/assets/` and `examples/`. | Lets reviewers reproduce without huge scans. |
 | Done | Add alignment metrics and transform values beside the viewer/report. | Shows engineering depth beyond visuals. |
+| Done | Replace the simulated "aligned" state with a live, tested registration engine and a convergence-basin benchmark. | Every number on the page is computed, not staged. |
 | P1 | Add a GIF of the reconstruction pipeline. | Improves README and profile scan value. |
 | P2 | Add a notebook that runs on the small sample artifact. | Makes the pipeline reproducible. |
 

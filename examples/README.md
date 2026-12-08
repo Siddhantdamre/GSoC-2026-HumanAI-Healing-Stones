@@ -14,5 +14,5 @@ python src/generate_demo_alignment.py
 
 Generated outputs:
 
-- `docs/assets/demo_alignment.json` - point data consumed by the GitHub Pages viewer.
+- `docs/assets/demo_alignment.json` - point data for the earlier viewer. Its "aligned" state is the ground truth plus synthetic noise (illustrative only). The current demo runs the real engine in `docs/registration.js`.
 - `examples/demo_alignment_report.json` - compact metrics and transform report.
