@@ -1,0 +1,6359 @@
+{
+ "setup": {
+  "conditions": [
+   {
+    "name": "unworn",
+    "roughness": 0.03,
+    "wear": 0
+   },
+   {
+    "name": "wear 0.01",
+    "roughness": 0.03,
+    "wear": 0.01
+   },
+   {
+    "name": "wear 0.02",
+    "roughness": 0.03,
+    "wear": 0.02
+   },
+   {
+    "name": "wear 0.03",
+    "roughness": 0.03,
+    "wear": 0.03
+   },
+   {
+    "name": "flat breaks, unworn",
+    "roughness": 0.005,
+    "wear": 0
+   }
+  ],
+  "seeds": [
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112
+  ],
+  "pieces": 6,
+  "noise": 0.003,
+  "correct": {
+   "rotDeg": 10,
+   "trans": 0.15
+  }
+ },
+ "table": [
+  {
+   "condition": "unworn",
+   "stones": 12,
+   "placedByScore": 0.9444444444444444,
+   "placedByFit": 1,
+   "wholeStones": 12,
+   "joins": 60,
+   "correct": 60,
+   "vouched": 60,
+   "vouchedCorrect": 60
+  },
+  {
+   "condition": "wear 0.01",
+   "stones": 12,
+   "placedByScore": 0.875,
+   "placedByFit": 0.9305555555555556,
+   "wholeStones": 8,
+   "joins": 60,
+   "correct": 55,
+   "vouched": 47,
+   "vouchedCorrect": 47
+  },
+  {
+   "condition": "wear 0.02",
+   "stones": 12,
+   "placedByScore": 0.7083333333333334,
+   "placedByFit": 0.8611111111111112,
+   "wholeStones": 6,
+   "joins": 60,
+   "correct": 51,
+   "vouched": 39,
+   "vouchedCorrect": 38
+  },
+  {
+   "condition": "wear 0.03",
+   "stones": 12,
+   "placedByScore": 0.4583333333333333,
+   "placedByFit": 0.4166666666666667,
+   "wholeStones": 1,
+   "joins": 60,
+   "correct": 19,
+   "vouched": 5,
+   "vouchedCorrect": 4
+  },
+  {
+   "condition": "flat breaks, unworn",
+   "stones": 12,
+   "placedByScore": 0.3611111111111111,
+   "placedByFit": 0.4166666666666667,
+   "wholeStones": 0,
+   "joins": 60,
+   "correct": 21,
+   "vouched": 22,
+   "vouchedCorrect": 8
+  }
+ ],
+ "overall": {
+  "joins": 300,
+  "correct": 206,
+  "vouched": 173,
+  "vouchedCorrect": 157,
+  "sameNumberByScoreCorrect": 135,
+  "aucSupport": 0.8099824416442883,
+  "aucScore": 0.7137988019004338
+ },
+ "trials": [
+  {
+   "seed": 101,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 474,
+      "support": 1064
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 410,
+      "support": 794
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 380,
+      "support": 1048
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 321,
+      "support": 678
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 225,
+      "support": 586
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 474,
+      "support": 842
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 380,
+      "support": 927
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 225,
+      "support": 582
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 291,
+      "support": 860
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 321,
+      "support": 390
+     }
+    ]
+   }
+  },
+  {
+   "seed": 102,
+   "c": 0,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 396,
+      "support": -338
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 362,
+      "support": 330
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 316,
+      "support": 154
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 262,
+      "support": 428
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 150,
+      "support": -120
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 396,
+      "support": 270
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 262,
+      "support": 502
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 362,
+      "support": 672
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 316,
+      "support": 302
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 132,
+      "support": 340
+     }
+    ]
+   }
+  },
+  {
+   "seed": 103,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 407,
+      "support": 224
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 291,
+      "support": 812
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 289,
+      "support": 848
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 261,
+      "support": 302
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 225,
+      "support": 544
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 407,
+      "support": 266
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 225,
+      "support": 618
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 229,
+      "support": 838
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 289,
+      "support": 382
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 224,
+      "support": 342
+     }
+    ]
+   }
+  },
+  {
+   "seed": 104,
+   "c": 0,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 431,
+      "support": -164
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 387,
+      "support": -927
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 383,
+      "support": -160
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 362,
+      "support": 42
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 177,
+      "support": -1050
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 431,
+      "support": 424
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 383,
+      "support": 330
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 168,
+      "support": 730
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 362,
+      "support": 250
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 387,
+      "support": 186
+     }
+    ]
+   }
+  },
+  {
+   "seed": 105,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 551,
+      "support": 450
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 380,
+      "support": 716
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 374,
+      "support": 498
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 309,
+      "support": 298
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 257,
+      "support": 536
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 551,
+      "support": 864
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 309,
+      "support": 934
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 174,
+      "support": 932
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 257,
+      "support": 464
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 374,
+      "support": 532
+     }
+    ]
+   }
+  },
+  {
+   "seed": 106,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 413,
+      "support": 290
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 248,
+      "support": 910
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 240,
+      "support": 460
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 229,
+      "support": 934
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 222,
+      "support": 822
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 413,
+      "support": 290
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 229,
+      "support": 934
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 248,
+      "support": 910
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 222,
+      "support": 822
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 240,
+      "support": 460
+     }
+    ]
+   }
+  },
+  {
+   "seed": 107,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 451,
+      "support": 522
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 296,
+      "support": 710
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": true,
+      "score": 276,
+      "support": 698
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 272,
+      "support": 570
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 272,
+      "support": 550
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 451,
+      "support": 935
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 272,
+      "support": 932
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 229,
+      "support": 630
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": true,
+      "score": 276,
+      "support": 688
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 296,
+      "support": 472
+     }
+    ]
+   }
+  },
+  {
+   "seed": 108,
+   "c": 0,
+   "byScore": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 512,
+      "support": -208
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 389,
+      "support": -290
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 350,
+      "support": -392
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 201,
+      "support": -757
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 197,
+      "support": -308
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 512,
+      "support": 270
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 350,
+      "support": 494
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 389,
+      "support": 236
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 153,
+      "support": 622
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 197,
+      "support": 444
+     }
+    ]
+   }
+  },
+  {
+   "seed": 109,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 386,
+      "support": 658
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 366,
+      "support": 144
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 302,
+      "support": 356
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 250,
+      "support": 574
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 180,
+      "support": 416
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 386,
+      "support": 882
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 366,
+      "support": 142
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 250,
+      "support": 674
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 302,
+      "support": 356
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 141,
+      "support": 396
+     }
+    ]
+   }
+  },
+  {
+   "seed": 110,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 414,
+      "support": 360
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 352,
+      "support": 1104
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 313,
+      "support": 1086
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 287,
+      "support": 602
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 277,
+      "support": 944
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 414,
+      "support": 1028
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 274,
+      "support": 1104
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 287,
+      "support": 1116
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 277,
+      "support": 862
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 352,
+      "support": 300
+     }
+    ]
+   }
+  },
+  {
+   "seed": 111,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 420,
+      "support": 979
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 386,
+      "support": 749
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 363,
+      "support": 1113
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 320,
+      "support": 374
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 230,
+      "support": 941
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 420,
+      "support": 979
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 363,
+      "support": 1113
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 230,
+      "support": 941
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 386,
+      "support": 749
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 320,
+      "support": 374
+     }
+    ]
+   }
+  },
+  {
+   "seed": 112,
+   "c": 0,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 404,
+      "support": 822
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 382,
+      "support": 913
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 314,
+      "support": 406
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 261,
+      "support": 600
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 218,
+      "support": 456
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 404,
+      "support": 822
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 382,
+      "support": 913
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 218,
+      "support": 456
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 261,
+      "support": 600
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 314,
+      "support": 406
+     }
+    ]
+   }
+  },
+  {
+   "seed": 101,
+   "c": 1,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 406,
+      "support": 370
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 395,
+      "support": -489
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 365,
+      "support": 358
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 319,
+      "support": -166
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 189,
+      "support": -792
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 406,
+      "support": 304
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 365,
+      "support": 340
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 395,
+      "support": 172
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 319,
+      "support": -597
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 100,
+      "support": -436
+     }
+    ]
+   }
+  },
+  {
+   "seed": 102,
+   "c": 1,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 344,
+      "support": -868
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 273,
+      "support": 232
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 271,
+      "support": 326
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 261,
+      "support": 90
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 138,
+      "support": -108
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 344,
+      "support": -708
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 271,
+      "support": 326
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 273,
+      "support": 232
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 261,
+      "support": 66
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 133,
+      "support": -120
+     }
+    ]
+   }
+  },
+  {
+   "seed": 103,
+   "c": 1,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 369,
+      "support": 184
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 256,
+      "support": 656
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 254,
+      "support": 310
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 252,
+      "support": 324
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 236,
+      "support": 426
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 369,
+      "support": 210
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 236,
+      "support": 484
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 256,
+      "support": 720
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 252,
+      "support": 324
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 229,
+      "support": 336
+     }
+    ]
+   }
+  },
+  {
+   "seed": 104,
+   "c": 1,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 358,
+      "support": -701
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 355,
+      "support": -374
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 339,
+      "support": -24
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 336,
+      "support": -160
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 185,
+      "support": -918
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 358,
+      "support": -54
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 355,
+      "support": 46
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 339,
+      "support": -168
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 336,
+      "support": -34
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 128,
+      "support": -300
+     }
+    ]
+   }
+  },
+  {
+   "seed": 105,
+   "c": 1,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 525,
+      "support": 366
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 378,
+      "support": 654
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 352,
+      "support": 476
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 265,
+      "support": 280
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 225,
+      "support": 486
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 525,
+      "support": 472
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 265,
+      "support": 684
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 181,
+      "support": 328
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 352,
+      "support": 260
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 378,
+      "support": 364
+     }
+    ]
+   }
+  },
+  {
+   "seed": 106,
+   "c": 1,
+   "byScore": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 388,
+      "support": -764
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 244,
+      "support": -32
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 216,
+      "support": -1000
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 216,
+      "support": -28
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 184,
+      "support": -1336
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 388,
+      "support": 224
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 160,
+      "support": 926
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 216,
+      "support": 752
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 216,
+      "support": 448
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 165,
+      "support": 292
+     }
+    ]
+   }
+  },
+  {
+   "seed": 107,
+   "c": 1,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 431,
+      "support": -316
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 279,
+      "support": -432
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": true,
+      "score": 238,
+      "support": -390
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 233,
+      "support": -834
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 227,
+      "support": -610
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 431,
+      "support": 665
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 201,
+      "support": 556
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 227,
+      "support": 676
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 231,
+      "support": 576
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 279,
+      "support": 430
+     }
+    ]
+   }
+  },
+  {
+   "seed": 108,
+   "c": 1,
+   "byScore": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 448,
+      "support": 0
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 397,
+      "support": -712
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 310,
+      "support": 104
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 198,
+      "support": -1105
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 168,
+      "support": -559
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 448,
+      "support": -364
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 310,
+      "support": -16
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 397,
+      "support": -46
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 158,
+      "support": -40
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 169,
+      "support": -428
+     }
+    ]
+   }
+  },
+  {
+   "seed": 109,
+   "c": 1,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 361,
+      "support": 610
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 323,
+      "support": 84
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 242,
+      "support": 298
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 212,
+      "support": 560
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 161,
+      "support": 386
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 361,
+      "support": 868
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 212,
+      "support": 564
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 242,
+      "support": 298
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 161,
+      "support": 390
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 166,
+      "support": 196
+     }
+    ]
+   }
+  },
+  {
+   "seed": 110,
+   "c": 1,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 424,
+      "support": 118
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 337,
+      "support": 630
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 289,
+      "support": 662
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 264,
+      "support": 542
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 243,
+      "support": 174
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 424,
+      "support": 874
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 234,
+      "support": 944
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 243,
+      "support": 966
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 264,
+      "support": 772
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 337,
+      "support": 272
+     }
+    ]
+   }
+  },
+  {
+   "seed": 111,
+   "c": 1,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 384,
+      "support": 993
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 357,
+      "support": 288
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 274,
+      "support": 914
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 253,
+      "support": 979
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 221,
+      "support": 713
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 384,
+      "support": 993
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 274,
+      "support": 914
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 253,
+      "support": 979
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 221,
+      "support": 713
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 357,
+      "support": 288
+     }
+    ]
+   }
+  },
+  {
+   "seed": 112,
+   "c": 1,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 379,
+      "support": 224
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 345,
+      "support": 240
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 327,
+      "support": 248
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 303,
+      "support": 170
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 198,
+      "support": -124
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 379,
+      "support": 736
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 345,
+      "support": 899
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 179,
+      "support": 420
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 224,
+      "support": 596
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 327,
+      "support": 408
+     }
+    ]
+   }
+  },
+  {
+   "seed": 101,
+   "c": 2,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 330,
+      "support": 266
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 268,
+      "support": 348
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 263,
+      "support": -222
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 255,
+      "support": -557
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 170,
+      "support": -834
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 330,
+      "support": 54
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 268,
+      "support": 330
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 162,
+      "support": 228
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 222,
+      "support": 250
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 263,
+      "support": 36
+     }
+    ]
+   }
+  },
+  {
+   "seed": 102,
+   "c": 2,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 255,
+      "support": 206
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 224,
+      "support": 220
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 199,
+      "support": -834
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 155,
+      "support": 32
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 131,
+      "support": -44
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 255,
+      "support": 240
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 224,
+      "support": 222
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 199,
+      "support": 42
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 155,
+      "support": -78
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 122,
+      "support": -72
+     }
+    ]
+   }
+  },
+  {
+   "seed": 103,
+   "c": 2,
+   "byScore": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 282,
+      "support": -1050
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 229,
+      "support": -408
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 211,
+      "support": -70
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 186,
+      "support": -1552
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 179,
+      "support": -331
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 282,
+      "support": 4
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 133,
+      "support": 4
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 154,
+      "support": -2
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 229,
+      "support": 226
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 211,
+      "support": 224
+     }
+    ]
+   }
+  },
+  {
+   "seed": 104,
+   "c": 2,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 303,
+      "support": -695
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 267,
+      "support": -492
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 266,
+      "support": -258
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 219,
+      "support": -82
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 165,
+      "support": -906
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 303,
+      "support": -1264
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 267,
+      "support": -214
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 219,
+      "support": -82
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 266,
+      "support": -198
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 148,
+      "support": -328
+     }
+    ]
+   }
+  },
+  {
+   "seed": 105,
+   "c": 2,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 341,
+      "support": 100
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 293,
+      "support": 580
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 272,
+      "support": 194
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 207,
+      "support": 222
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 175,
+      "support": 442
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 341,
+      "support": 100
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 207,
+      "support": 222
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 272,
+      "support": 194
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 293,
+      "support": 580
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 175,
+      "support": 442
+     }
+    ]
+   }
+  },
+  {
+   "seed": 106,
+   "c": 2,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 203,
+      "support": -420
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 178,
+      "support": 222
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 170,
+      "support": 344
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 168,
+      "support": -276
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 143,
+      "support": 238
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 203,
+      "support": 22
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 143,
+      "support": 222
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 170,
+      "support": 344
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 178,
+      "support": 186
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 72,
+      "support": -62
+     }
+    ]
+   }
+  },
+  {
+   "seed": 107,
+   "c": 2,
+   "byScore": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 307,
+      "support": -636
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 266,
+      "support": -1503
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": true,
+      "score": 257,
+      "support": -1119
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 242,
+      "support": -1799
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 200,
+      "support": -1201
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 307,
+      "support": 128
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 200,
+      "support": 70
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 228,
+      "support": 346
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 266,
+      "support": 30
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 143,
+      "support": 312
+     }
+    ]
+   }
+  },
+  {
+   "seed": 108,
+   "c": 2,
+   "byScore": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 301,
+      "support": -814
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 265,
+      "support": -162
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 237,
+      "support": -92
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 187,
+      "support": -274
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 129,
+      "support": -641
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 301,
+      "support": -966
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 265,
+      "support": 46
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 175,
+      "support": -36
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 121,
+      "support": -270
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 92,
+      "support": -503
+     }
+    ]
+   }
+  },
+  {
+   "seed": 109,
+   "c": 2,
+   "byScore": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 233,
+      "support": 64
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 228,
+      "support": -607
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 182,
+      "support": 68
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 171,
+      "support": -160
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 170,
+      "support": -202
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 233,
+      "support": 264
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 228,
+      "support": -40
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 182,
+      "support": 220
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 126,
+      "support": 12
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 124,
+      "support": -108
+     }
+    ]
+   }
+  },
+  {
+   "seed": 110,
+   "c": 2,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 331,
+      "support": -677
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 261,
+      "support": -488
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 215,
+      "support": -1211
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 209,
+      "support": -1465
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 205,
+      "support": -298
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 331,
+      "support": -16
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 186,
+      "support": 296
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 261,
+      "support": 320
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 207,
+      "support": 252
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 205,
+      "support": 74
+     }
+    ]
+   }
+  },
+  {
+   "seed": 111,
+   "c": 2,
+   "byScore": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 268,
+      "support": 96
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 232,
+      "support": 436
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 220,
+      "support": 408
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 192,
+      "support": 132
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 182,
+      "support": 126
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 268,
+      "support": 96
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 192,
+      "support": 132
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 182,
+      "support": 126
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 220,
+      "support": 408
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 232,
+      "support": 436
+     }
+    ]
+   }
+  },
+  {
+   "seed": 112,
+   "c": 2,
+   "byScore": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 274,
+      "support": 2
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 236,
+      "support": -138
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 221,
+      "support": -340
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 191,
+      "support": 0
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 179,
+      "support": -518
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 274,
+      "support": -12
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 221,
+      "support": -104
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 160,
+      "support": -32
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 236,
+      "support": -50
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 144,
+      "support": -96
+     }
+    ]
+   }
+  },
+  {
+   "seed": 101,
+   "c": 3,
+   "byScore": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 224,
+      "support": -1062
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 216,
+      "support": -883
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 192,
+      "support": -324
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 189,
+      "support": -6
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 181,
+      "support": -612
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 6,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 224,
+      "support": -268
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 192,
+      "support": -38
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 124,
+      "support": 194
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 189,
+      "support": -202
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 146,
+      "support": -188
+     }
+    ]
+   }
+  },
+  {
+   "seed": 102,
+   "c": 3,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 164,
+      "support": -718
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 157,
+      "support": -436
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 139,
+      "support": -282
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 127,
+      "support": -182
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 103,
+      "support": -354
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 164,
+      "support": -44
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": true,
+      "score": 157,
+      "support": -44
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 101,
+      "support": 0
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 97,
+      "support": -12
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": false,
+      "score": 75,
+      "support": -12
+     }
+    ]
+   }
+  },
+  {
+   "seed": 103,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 239,
+      "support": -368
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 172,
+      "support": -923
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 169,
+      "support": -444
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 146,
+      "support": -278
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 134,
+      "support": -280
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 239,
+      "support": -18
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 128,
+      "support": -12
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 143,
+      "support": 142
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 128,
+      "support": 140
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 120,
+      "support": -26
+     }
+    ]
+   }
+  },
+  {
+   "seed": 104,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 224,
+      "support": -402
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 191,
+      "support": -76
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 187,
+      "support": -354
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 168,
+      "support": -874
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 143,
+      "support": -432
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 224,
+      "support": -8
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 149,
+      "support": -647
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 178,
+      "support": -94
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 126,
+      "support": -70
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 100,
+      "support": -300
+     }
+    ]
+   }
+  },
+  {
+   "seed": 105,
+   "c": 3,
+   "byScore": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 257,
+      "support": -1599
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 255,
+      "support": -422
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 223,
+      "support": -905
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 183,
+      "support": -1463
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 147,
+      "support": 64
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 257,
+      "support": 4
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 128,
+      "support": 4
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 103,
+      "support": -16
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 131,
+      "support": -18
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 116,
+      "support": 0
+     }
+    ]
+   }
+  },
+  {
+   "seed": 106,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 179,
+      "support": -384
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 147,
+      "support": -360
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 138,
+      "support": -486
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 134,
+      "support": -468
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 127,
+      "support": -426
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 1,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 179,
+      "support": 0
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 134,
+      "support": 0
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": false,
+      "score": 99,
+      "support": -72
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 118,
+      "support": -18
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 84,
+      "support": 0
+     }
+    ]
+   }
+  },
+  {
+   "seed": 107,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 196,
+      "support": -1163
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 168,
+      "support": -432
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 164,
+      "support": -486
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 155,
+      "support": -1367
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": true,
+      "score": 154,
+      "support": -234
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 196,
+      "support": -270
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 164,
+      "support": -90
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 116,
+      "support": -54
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": true,
+      "score": 154,
+      "support": -108
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 144,
+      "support": -30
+     }
+    ]
+   }
+  },
+  {
+   "seed": 108,
+   "c": 3,
+   "byScore": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 189,
+      "support": -1431
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 165,
+      "support": -284
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 159,
+      "support": -879
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 145,
+      "support": -36
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 131,
+      "support": -465
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 1,
+    "joins": [
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 189,
+      "support": 0
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 142,
+      "support": -222
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 143,
+      "support": 0
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 86,
+      "support": -30
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 135,
+      "support": -578
+     }
+    ]
+   }
+  },
+  {
+   "seed": 109,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 198,
+      "support": -330
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 146,
+      "support": -1076
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 136,
+      "support": -570
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 136,
+      "support": -16
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 121,
+      "support": -198
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 198,
+      "support": -86
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 136,
+      "support": -38
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 110,
+      "support": -180
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 134,
+      "support": -66
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 76,
+      "support": -216
+     }
+    ]
+   }
+  },
+  {
+   "seed": 110,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 272,
+      "support": -873
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 170,
+      "support": -1149
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 168,
+      "support": -1361
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 166,
+      "support": -1435
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 149,
+      "support": -472
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 272,
+      "support": -24
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 129,
+      "support": 0
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 132,
+      "support": -168
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 135,
+      "support": -84
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 120,
+      "support": -144
+     }
+    ]
+   }
+  },
+  {
+   "seed": 111,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": false,
+      "score": 158,
+      "support": -1690
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 157,
+      "support": -2188
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 147,
+      "support": -446
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 146,
+      "support": -863
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 131,
+      "support": -923
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 1,
+    "joins": [
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": false,
+      "score": 158,
+      "support": 0
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 144,
+      "support": 0
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 125,
+      "support": -66
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 80,
+      "support": -24
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 95,
+      "support": 0
+     }
+    ]
+   }
+  },
+  {
+   "seed": 112,
+   "c": 3,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 174,
+      "support": -1685
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 166,
+      "support": -965
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 160,
+      "support": -3253
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 155,
+      "support": -594
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 152,
+      "support": -749
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 174,
+      "support": -186
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": true,
+      "score": 152,
+      "support": -100
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 133,
+      "support": 0
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 127,
+      "support": -36
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 156,
+      "support": -282
+     }
+    ]
+   }
+  },
+  {
+   "seed": 101,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 510,
+      "support": -1149
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 430,
+      "support": -1132
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 425,
+      "support": -414
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 397,
+      "support": -1293
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 308,
+      "support": -1009
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 5,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 510,
+      "support": 402
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 360,
+      "support": 760
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": true,
+      "score": 362,
+      "support": 582
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 322,
+      "support": -154
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 228,
+      "support": -150
+     }
+    ]
+   }
+  },
+  {
+   "seed": 102,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 378,
+      "support": -528
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 359,
+      "support": -1096
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 356,
+      "support": -292
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 303,
+      "support": -393
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 236,
+      "support": -1219
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 1,
+    "joins": [
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 378,
+      "support": -266
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 241,
+      "support": -6
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 281,
+      "support": -84
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 226,
+      "support": -552
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 353,
+      "support": -170
+     }
+    ]
+   }
+  },
+  {
+   "seed": 103,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 419,
+      "support": -1188
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 356,
+      "support": -1459
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 353,
+      "support": -1745
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 334,
+      "support": -378
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 324,
+      "support": -1134
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 419,
+      "support": -76
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": true,
+      "score": 306,
+      "support": 22
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 263,
+      "support": -54
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 298,
+      "support": -54
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 305,
+      "support": -660
+     }
+    ]
+   }
+  },
+  {
+   "seed": 104,
+   "c": 4,
+   "byScore": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 441,
+      "support": -908
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 431,
+      "support": -348
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 416,
+      "support": -930
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 414,
+      "support": -1264
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 362,
+      "support": -1397
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 441,
+      "support": -1026
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": true,
+      "score": 431,
+      "support": -2
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 414,
+      "support": -132
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 306,
+      "support": 242
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 406,
+      "support": -112
+     }
+    ]
+   }
+  },
+  {
+   "seed": 105,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 549,
+      "support": -926
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 416,
+      "support": -1377
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 395,
+      "support": -546
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 314,
+      "support": -416
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 272,
+      "support": -581
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": true,
+      "score": 549,
+      "support": -349
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 384,
+      "support": 530
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 388,
+      "support": -1061
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 314,
+      "support": 398
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 242,
+      "support": 42
+     }
+    ]
+   }
+  },
+  {
+   "seed": 106,
+   "c": 4,
+   "byScore": {
+    "placed": 1,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 492,
+      "support": -1025
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 338,
+      "support": -603
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 311,
+      "support": -715
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 306,
+      "support": -84
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 267,
+      "support": -761
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 1,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 492,
+      "support": -369
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 323,
+      "support": -234
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 259,
+      "support": -410
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 245,
+      "support": -18
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 311,
+      "support": -457
+     }
+    ]
+   }
+  },
+  {
+   "seed": 107,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 469,
+      "support": -1269
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 376,
+      "support": -583
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 350,
+      "support": 40
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 319,
+      "support": 168
+     },
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": false,
+      "score": 291,
+      "support": -256
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 469,
+      "support": -130
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 311,
+      "support": 68
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 302,
+      "support": -458
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": false,
+      "score": 239,
+      "support": 16
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 311,
+      "support": -581
+     }
+    ]
+   }
+  },
+  {
+   "seed": 108,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 657,
+      "support": -1894
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 496,
+      "support": -1583
+     },
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": false,
+      "score": 494,
+      "support": -1373
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 398,
+      "support": -1212
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 301,
+      "support": -929
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": true,
+      "score": 657,
+      "support": -519
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 485,
+      "support": 40
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": true,
+      "score": 418,
+      "support": -1170
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 312,
+      "support": 194
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 244,
+      "support": -8
+     }
+    ]
+   }
+  },
+  {
+   "seed": 109,
+   "c": 4,
+   "byScore": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 422,
+      "support": 12
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 403,
+      "support": -380
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": false,
+      "score": 331,
+      "support": -330
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 321,
+      "support": 160
+     },
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 256,
+      "support": -102
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 4,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 422,
+      "support": -226
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": true,
+      "score": 403,
+      "support": 220
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 321,
+      "support": 142
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": false,
+      "score": 252,
+      "support": -18
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 281,
+      "support": -52
+     }
+    ]
+   }
+  },
+  {
+   "seed": 110,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 414,
+      "support": -881
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 381,
+      "support": -1277
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 361,
+      "support": -1277
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 348,
+      "support": -360
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 337,
+      "support": 2
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 3,
+    "joins": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "correct": true,
+      "score": 414,
+      "support": 0
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 381,
+      "support": 320
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 342,
+      "support": 320
+     },
+     {
+      "pair": [
+       2,
+       5
+      ],
+      "correct": true,
+      "score": 244,
+      "support": 160
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": true,
+      "score": 311,
+      "support": 32
+     }
+    ]
+   }
+  },
+  {
+   "seed": 111,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 419,
+      "support": -633
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 351,
+      "support": -321
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 347,
+      "support": -843
+     },
+     {
+      "pair": [
+       4,
+       5
+      ],
+      "correct": false,
+      "score": 330,
+      "support": 106
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "correct": false,
+      "score": 308,
+      "support": -645
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       3,
+       4
+      ],
+      "correct": true,
+      "score": 419,
+      "support": -418
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 334,
+      "support": 110
+     },
+     {
+      "pair": [
+       3,
+       5
+      ],
+      "correct": false,
+      "score": 320,
+      "support": 80
+     },
+     {
+      "pair": [
+       0,
+       4
+      ],
+      "correct": false,
+      "score": 284,
+      "support": 338
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 340,
+      "support": -150
+     }
+    ]
+   }
+  },
+  {
+   "seed": 112,
+   "c": 4,
+   "byScore": {
+    "placed": 2,
+    "joins": [
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 379,
+      "support": -382
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": true,
+      "score": 370,
+      "support": -752
+     },
+     {
+      "pair": [
+       2,
+       3
+      ],
+      "correct": false,
+      "score": 361,
+      "support": -308
+     },
+     {
+      "pair": [
+       0,
+       3
+      ],
+      "correct": false,
+      "score": 355,
+      "support": -881
+     },
+     {
+      "pair": [
+       1,
+       4
+      ],
+      "correct": false,
+      "score": 346,
+      "support": -650
+     }
+    ]
+   },
+   "byFit": {
+    "placed": 1,
+    "joins": [
+     {
+      "pair": [
+       1,
+       5
+      ],
+      "correct": false,
+      "score": 379,
+      "support": -34
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "correct": false,
+      "score": 310,
+      "support": 8
+     },
+     {
+      "pair": [
+       2,
+       4
+      ],
+      "correct": false,
+      "score": 326,
+      "support": 0
+     },
+     {
+      "pair": [
+       0,
+       5
+      ],
+      "correct": false,
+      "score": 316,
+      "support": -690
+     },
+     {
+      "pair": [
+       1,
+       3
+      ],
+      "correct": false,
+      "score": 346,
+      "support": -92
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -6,9 +6,25 @@
 
 AI-assisted reconstruction of fragmented Mayan stone artifacts: synthetic fracture generation, a PointNet-style registration model, and classical geometric alignment (FPFH + RANSAC, then ICP) on large, noisy `.PLY` scans.
 
-## Headline: when does a fragment need a global matching stage?
+## Headline: rebuild a broken stone with no picture of the original
 
-The [live demo](https://siddhantdamre.github.io/GSoC-2026-HumanAI-Healing-Stones/) scrambles a fragment and runs a real registration algorithm on it in your browser. The table below is the benchmark behind it: success rate by how far the fragment starts from its true pose.
+In the field nobody has a scan of the intact stone. [`docs/assembly.js`](docs/assembly.js) uses only the pieces: it finds which break surfaces mate, builds the stone, and then **checks each join using break faces that played no part in making it**. If other faces close up too, the join is vouched for. If pieces collide, it is flagged for a person. [Try it live](https://siddhantdamre.github.io/GSoC-2026-HumanAI-Healing-Stones/assembly.html).
+
+| Break surfaces | Pieces placed, pair score only | Pieces placed, overall fit | Whole stones | Vouched-for joins that are right |
+|---|---:|---:|---:|---:|
+| unworn | 94% | **100%** | 12/12 | 60/60 |
+| wear 0.01 | 88% | **93%** | 8/12 | 47/47 |
+| wear 0.02 | 71% | **86%** | 6/12 | 38/39 |
+| wear 0.03 | 46% | 42% | 1/12 | 4/5 |
+| flat breaks, unworn | 36% | 42% | 0/12 | 8/22 |
+
+12 synthetic stones of 6 pieces per row, none used for tuning. The stone's radius is about 1 and break roughness is 0.03. Wear is the average depth lost from *each* side of a break, so matching collapses once the loss is about as large as the roughness. Source: [`docs/assets/assembly.json`](docs/assets/assembly.json).
+
+**Five of six [predictions written before the test](bench/PREDICTIONS.md) held.** The one that failed: I expected at least 95% of vouched-for joins to be right, and 157 of 173 (91%) were. Of the 16 mistakes, 14 come from nearly flat breaks, where several pieces can slide together and still agree with each other. So the check should not be trusted on smooth breaks. Taking the same number of joins by pair score instead gives 135 right.
+
+## When does a fragment need a global matching stage?
+
+This earlier benchmark covers the easier case, where the intact surface is known. The [live demo](https://siddhantdamre.github.io/GSoC-2026-HumanAI-Healing-Stones/) scrambles a fragment and runs a real registration algorithm on it in your browser. The table below is the benchmark behind it: success rate by how far the fragment starts from its true pose.
 
 | Method | 0° | 15° | 30° | 60° | 90° | 135° | 180° | Median time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -26,18 +42,20 @@ The [live demo](https://siddhantdamre.github.io/GSoC-2026-HumanAI-Healing-Stones
 ## Quickstart (Node 20+, no install step)
 
 ```bash
-npm test             # 9 tests: solver, nearest-neighbour index, ICP, global stage, determinism
+npm test             # 14 tests: solver, ICP, global stage, assembly, join checks, determinism
 npm run demo         # serves docs/ at http://localhost:8080 (the live demo, offline)
 npm run bench:quick  # 1 stone, 3 angles, ~1.5 min
-npm run bench        # full table above, ~10 min, rewrites docs/assets/basin.json
+npm run bench:assembly  # first table, a few minutes, rewrites docs/assets/assembly.json
+npm run bench        # second table, ~10 min, rewrites docs/assets/basin.json
 ```
 
-There are no dependencies to install. The engine is one file, [`docs/registration.js`](docs/registration.js) (about 480 lines): Horn's closed-form rotation, a Jacobi eigen-solver, a spatial-hash nearest-neighbour index, point-to-point and point-to-plane ICP, local-shape descriptors with RANSAC, and point-pair features.
+There are no dependencies to install. The registration engine is one file, [`docs/registration.js`](docs/registration.js) (about 480 lines): Horn's closed-form rotation, a Jacobi eigen-solver, a spatial-hash nearest-neighbour index, point-to-point and point-to-plane ICP, local-shape descriptors with RANSAC, and point-pair features.
 
 ## Limitations (read before citing a number)
 
 - **Synthetic, not the Mayan scans.** Fragments are Voronoi patches of a bumpy anisotropic ellipsoid of 2400 points, not real fracture surfaces. Real scans are larger, noisier and partly eroded.
-- **Each fragment is registered against the complete reference surface.** Assembling fragments against *each other* with no reference, which is the actual reconstruction problem, is not attempted in the browser engine.
+- **Assembly is tested on easy stones.** They are solid, complete and in six pieces, and the solver is told which points lie on a break. Missing pieces, flaked edges and break detection are not handled. A piece that touches only one other cannot be vouched for.
+- **The second benchmark assumes the intact surface is known.** Each fragment there is registered against the complete reference.
 - **Not the Open3D pipeline.** `docs/registration.js` is a small re-implementation of the same idea, so the table says how the *method family* behaves. It does not say how `src/align_fragments.py` performs. Its local-shape descriptor is much simpler than FPFH.
 - **Small cells.** 18 trials per cell, so one trial moves a rate by 5.6 points.
 - **Known failure kept as a test.** On the flattest fragment, point-to-plane ICP settles a few degrees off where point-to-point recovers it exactly (`docs/registration.test.mjs`).

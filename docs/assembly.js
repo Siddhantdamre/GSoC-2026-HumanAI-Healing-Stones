@@ -47,14 +47,17 @@ export function breakStone({ seed = 1, pieces = 6, roughness = 0.03, wear = 0, n
   // Piece i owns p where f_i is smallest. The field is scaled per pair by the seed
   // distance, so `roughness` is a height in the same units as the stone.
   const rough = waves(rand, 24, 6, 22);
-  const gapFn = (a, b, p) => {
+  const gapFn = (a, b, p, exact = false) => {
     const d = len(sub(seeds[b], seeds[a]));
     const plane = (dot(sub(p, seeds[a]), sub(p, seeds[a])) - dot(sub(p, seeds[b]), sub(p, seeds[b]))) / (2 * d);
+    // The roughness term cannot exceed sqrt(2 * 24) times its RMS, so skip it when it
+    // could not change which side p is on. Same result, several times faster.
+    if (!exact && Math.abs(plane) > 7 * roughness) return plane;
     const sign = a < b ? 1 : -1, o = 5 * Math.min(a, b) + 11 * Math.max(a, b);
     return plane + sign * roughness * rough([p[0] + o, p[1] - o, p[2] + 2 * o]);
   };
   const owner = (p) => { let k = 0; for (let i = 1; i < pieces; i++) if (gapFn(i, k, p) < 0) k = i; return k; };
-  const grad = (a, b, p) => { const h = 1e-3; return unit([0, 1, 2].map((k) => { const u = p.slice(), v = p.slice(); u[k] += h; v[k] -= h; return gapFn(a, b, u) - gapFn(a, b, v); })); };
+  const grad = (a, b, p) => { const h = 1e-3; return unit([0, 1, 2].map((k) => { const u = p.slice(), v = p.slice(); u[k] += h; v[k] -= h; return gapFn(a, b, u, true) - gapFn(a, b, v, true); })); };
 
   const out = Array.from({ length: pieces }, () => ({ breaks: [], outer: [], mates: new Set() }));
   const wearField = out.map(() => waves(rand, 24, 6, 22));

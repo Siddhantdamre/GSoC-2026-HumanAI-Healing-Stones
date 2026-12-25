@@ -46,6 +46,7 @@
       <div class="eyebrow">GSoC 2026 · HumanAI Healing Stones</div>
       <h1>Fragment registration lab</h1>
       <p class="tagline">Scramble a fragment of a synthetic stone, then watch a real registration algorithm try to put it back. Everything below runs live in your browser from <a href="registration.js"><code>registration.js</code></a>: nothing is precomputed or faked.</p>
+      <p><a href="assembly.html"><b>New: assemble a whole stone with no reference</b></a></p>
     </div>
   </header>
 
@@ -95,7 +96,7 @@
     <section class="card" style="margin-top:14px">
       <h2>What this is, and is not</h2>
       <p>It is a small, tested, dependency-free re-implementation of the two-stage idea behind <code>src/align_fragments.py</code> (global feature matching, then ICP refinement), used to measure <em>when</em> each stage is needed rather than to report one residual.</p>
-      <p>It is not the Open3D pipeline, and it does not use the real Mayan scans. Fragments are surface patches of a synthetic bumpy ellipsoid, registered against the complete reference surface. Assembling fragments against <em>each other</em> without a reference, which is the real reconstruction problem, is not attempted here.</p>
+      <p>It is not the Open3D pipeline, and it does not use the real Mayan scans. Fragments are surface patches of a synthetic bumpy ellipsoid, registered against the complete reference surface. Assembling fragments against <em>each other</em> without a reference, which is the real reconstruction problem, has <a href="assembly.html">its own page</a>.</p>
     </section>
   </main>
 

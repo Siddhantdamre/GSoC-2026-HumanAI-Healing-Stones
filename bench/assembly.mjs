@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Reference-free assembly benchmark: how worn can the breaks get before pieces can no
 // longer be matched, and does `support` tell right joins from wrong ones?
-//   node bench/assembly.mjs           12 unseen stones x 5 conditions, ~1-2 min on 8 threads
+//   node bench/assembly.mjs           12 unseen stones x 5 conditions, a few minutes on 8 cores
 //   node bench/assembly.mjs --quick   2 development stones, prints only (CI)
-import { Worker, isMainThread, parentPort } from "node:worker_threads";
+import { fork } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -26,15 +26,15 @@ function trial({ seed, c }) {
   return { seed, c, byScore: sum(r.byScore), byFit: sum(r.byFit) };
 }
 
-if (!isMainThread) parentPort.on("message", (job) => parentPort.postMessage(trial(job)));
+if (process.send) process.on("message", (job) => process.send(trial(job)));
 else {
   const quick = process.argv.includes("--quick");
   const seeds = quick ? [1, 4] : Array.from({ length: 12 }, (_, i) => 101 + i);
   const jobs = (quick ? [0] : CONDITIONS.map((_, c) => c)).flatMap((c) => seeds.map((seed) => ({ seed, c })));
-  const done = [], total = jobs.length, threads = Math.min(8, Math.max(1, availableParallelism() - 2), total);
+  const done = [], total = jobs.length, threads = Math.min(6, Math.max(1, availableParallelism() - 2), total);
   await Promise.all(Array.from({ length: threads }, () => new Promise((ok, bad) => {
-    const w = new Worker(fileURLToPath(import.meta.url)), next = () => { const j = jobs.shift(); if (j) w.postMessage(j); else { w.terminate(); ok(); } };
-    w.on("message", (m) => { done.push(m); next(); }); w.on("error", bad); next();
+    const w = fork(fileURLToPath(import.meta.url)), next = () => { const j = jobs.shift(); if (j) w.send(j); else { w.disconnect(); ok(); } };
+    w.on("message", (m) => { done.push(m); next(); }); w.on("error", bad); w.on("exit", (code) => code && bad(new Error(`worker exited with ${code}`))); next();
   })));
   done.sort((x, y) => x.c - y.c || x.seed - y.seed);
 

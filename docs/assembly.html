@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healing Stones: assembly without a reference</title>
+  <style>
+    :root { --ink:#1f2328; --muted:#59636e; --bg:#f6f8fa; --line:#d0d7de; --ok:#1a7f37; --bad:#cf222e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width:1120px; margin:0 auto; padding:26px 18px 50px; }
+    h1 { font-size:30px; line-height:1.2; margin:4px 0 8px; } h2 { font-size:18px; margin:0 0 8px; }
+    .lede, .note { color:var(--muted); max-width:780px; } .note { font-size:14px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin-top:14px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:14px; }
+    @media (max-width:860px) { .grid { grid-template-columns:minmax(0,1fr); } }
+    canvas { width:100%; aspect-ratio:16/10; display:block; border:1px solid var(--line); border-radius:6px; background:#fbfcfd; cursor:grab; touch-action:none; }
+    label { display:block; font-size:14px; margin:0 0 10px; } select, button { font:inherit; width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+    button { background:var(--ink); color:#fff; font-weight:600; cursor:pointer; } button:disabled { opacity:.6; cursor:wait; }
+    table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--line); } th:first-child, td:first-child { text-align:left; }
+    .ok { color:var(--ok); font-weight:600; } .bad { color:var(--bad); font-weight:600; } .scroll { overflow-x:auto; } a { color:#0969da; }
+    #status { min-height:48px; margin:12px 0 0; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="index.html">Fragment registration lab</a>
+  <h1>Put a broken stone back together with no picture of the original</h1>
+  <p class="lede">Each piece knows only its own shape and which of its faces are breaks. The solver finds which breaks mate, builds the stone, then checks every join using faces that played no part in making it.</p>
+  <div class="grid">
+    <section class="card">
+      <canvas id="view" width="960" height="600" aria-label="3D view of the stone pieces"></canvas>
+      <p class="note" style="margin:8px 0 0">Drag to turn. One colour per piece.</p>
+    </section>
+    <aside class="card">
+      <label>Stone <select id="seed"></select></label>
+      <label>Break surfaces <select id="cond"></select></label>
+      <button id="go">Assemble</button>
+      <p id="status" role="status"></p>
+      <div id="joins" class="scroll"></div>
+    </aside>
+  </div>
+  <section class="card">
+    <h2>How worn can the breaks be?</h2>
+    <div id="bench" class="scroll note">Loading…</div>
+  </section>
+  <section class="card note">
+    <h2 style="color:var(--ink)">What this does not show</h2>
+    The stones are synthetic, solid and complete, with six pieces each. Which points lie on a break is given, not detected. Real Mayan fragments have missing pieces, flaked edges and far more points. Nothing here has been run on the project's scans.
+  </section>
+</main>
+<script type="module">
+  import * as R from "./registration.js";
+  import * as A from "./assembly.js";
+  const $ = (id) => document.getElementById(id), canvas = $("view"), ctx = canvas.getContext("2d");
+  const COLORS = ["#0969da", "#d97706", "#1a7f37", "#8250df", "#cf222e", "#57606a"];
+  const CONDS = [["Rough, unworn", 0.03, 0], ["Lightly worn (0.01)", 0.03, 0.01], ["Worn (0.02)", 0.03, 0.02], ["Heavily worn (0.03)", 0.03, 0.03], ["Nearly flat, unworn", 0.005, 0]];
+  $("seed").innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${101 + i}">${101 + i}</option>`).join("");
+  $("cond").innerHTML = CONDS.map((c, i) => `<option value="${i}">${c[0]}</option>`).join("");
+  let stone, poses, view = { yaw: 0.6, pitch: -0.35 }, zoom = 105, run = 0, worker = null;
+
+  // Before solving, pieces sit on a ring in their own random orientation.
+  const ring = (i) => { const a = (i / 6) * 2 * Math.PI; return { R: R.IDENTITY.R, t: [2.2 * Math.cos(a), 1.35 * Math.sin(a), 0] }; };
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), sp = Math.sin(view.pitch), pts = [];
+    stone.forEach((f, i) => { for (const p of [...f.outer, ...f.breaks]) {
+      const q = R.apply(poses[i], p), z0 = -sy * q[0] + cy * q[2], z = sp * q[1] + cp * z0, s = zoom / (1 + z * 0.1);
+      pts.push([canvas.width / 2 + (cy * q[0] + sy * q[2]) * s, canvas.height / 2 - (cp * q[1] - sp * z0) * s, z, i]);
+    } });
+    pts.sort((a, b) => b[2] - a[2]);
+    for (const [x, y, , i] of pts) { ctx.fillStyle = COLORS[i]; ctx.fillRect(x - 1.5, y - 1.5, 3, 3); }
+  }
+  let drag = null;
+  canvas.onpointerdown = (e) => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
+  canvas.onpointermove = (e) => { if (!drag) return; view.yaw += (e.clientX - drag[0]) * 0.01; view.pitch = Math.max(-1.4, Math.min(1.4, view.pitch + (e.clientY - drag[1]) * 0.01)); drag = [e.clientX, e.clientY]; draw(); };
+  canvas.onpointerup = canvas.onpointercancel = () => (drag = null);
+
+  function load() {
+    run++; worker?.terminate(); worker = null; $("go").disabled = false;
+    const [, roughness, wear] = CONDS[+$("cond").value];
+    stone = A.breakStone({ seed: +$("seed").value, roughness, wear }); poses = stone.map((_, i) => ring(i)); zoom = 105;
+    $("status").textContent = "Six pieces, each turned at random."; $("joins").innerHTML = ""; draw();
+  }
+  function show(result) {
+    const { pose, used } = result.byFit, c = R.centroid(stone.flatMap((f, i) => R.applyAll(pose[i], f.outer)));
+    const goal = pose.map((T) => ({ R: T.R, t: T.t.map((v, k) => v - c[k]) })), order = [...new Set(used.flatMap((j) => [j.b, j.a]))], me = run;
+    let n = 0;
+    const step = () => {
+      if (me !== run) return;
+      const i = order[n]; poses[i] = goal[i]; zoom = 105 + (75 * ++n) / order.length; draw();
+      if (n < order.length) return setTimeout(step, 350);
+      const placed = A.piecesPlaced(stone, pose);
+      $("status").innerHTML = `<span class="${placed === 6 ? "ok" : "bad"}">${placed} of 6 pieces in the right place</span>, checked against the answer the solver never saw.`;
+      $("joins").innerHTML = `<table><thead><tr><th>Join</th><th>Support</th><th>Solver says</th><th>Truth</th></tr></thead><tbody>${used.map((j) => { const ok = A.joinCorrect(stone, j); return `<tr><td>${j.a + 1} to ${j.b + 1}</td><td>${Math.round(j.support)}</td><td>${j.support > 0 ? "trust" : "check by hand"}</td><td class="${ok ? "ok" : "bad"}">${ok ? "right" : "wrong"}</td></tr>`; }).join("")}</tbody></table>`;
+    };
+    step();
+  }
+  $("go").onclick = () => {
+    load(); $("go").disabled = true; $("status").textContent = "Comparing 15 pairs of pieces…";
+    worker = new Worker("assembly-worker.js", { type: "module" });
+    worker.onmessage = ({ data }) => { if (data.result) { $("go").disabled = false; show(data.result); } else $("status").textContent = data.progress < 1 ? `Comparing pairs of pieces: ${Math.round(100 * data.progress)}%` : "Building the stone and checking joins…"; };
+    worker.onerror = () => { $("go").disabled = false; $("status").textContent = "The solver could not start. Open this page through a web server (npm run demo)."; };
+    worker.postMessage(stone);
+  };
+  $("seed").onchange = $("cond").onchange = load; load();
+
+  fetch("assets/assembly.json").then((r) => r.json()).then((b) => {
+    const pc = (x) => Math.round(100 * x) + "%", o = b.overall;
+    $("bench").innerHTML = `<table><thead><tr><th>Break surfaces</th><th>Placed, pair score only</th><th>Placed, overall fit</th><th>Whole stones</th><th>Trusted joins that are right</th></tr></thead><tbody>${b.table.map((r) => `<tr><td>${r.condition}</td><td>${pc(r.placedByScore)}</td><td>${pc(r.placedByFit)}</td><td>${r.wholeStones}/${r.stones}</td><td>${r.vouchedCorrect}/${r.vouched}</td></tr>`).join("")}</tbody></table>
+    <p>${b.table[0].stones} stones per row, none used for tuning. Wear is the average depth lost from each side of a break; the stone's radius is about 1 and break roughness is 0.03. Overall, ${o.vouchedCorrect} of ${o.vouched} trusted joins are right. Taking the same number of joins by pair score gives ${o.sameNumberByScoreCorrect}. Nearly flat breaks fool the check, because several pieces can slide together.</p>`;
+  }).catch(() => ($("bench").textContent = "Could not load assets/assembly.json."));
+</script>
+</body>
+</html>

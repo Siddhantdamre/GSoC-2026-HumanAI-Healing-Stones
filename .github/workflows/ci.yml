@@ -14,3 +14,5 @@ jobs:
       - run: npm test
       - name: Benchmark smoke test (1 stone, 3 angles)
         run: npm run bench:quick
+      - name: Assembly smoke test (2 development stones)
+        run: node bench/assembly.mjs --quick
