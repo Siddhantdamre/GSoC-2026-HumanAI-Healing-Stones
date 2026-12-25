@@ -40,12 +40,12 @@ export function applyR(R, p) {
 }
 export function apply(T, p) { const q = applyR(T.R, p); return [q[0] + T.t[0], q[1] + T.t[1], q[2] + T.t[2]]; }
 export function applyAll(T, pts) { return pts.map((p) => apply(T, p)); }
-function mulR(A, B) {
+export function mulR(A, B) {
   const C = new Array(9);
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[3 * i + j] = A[3 * i] * B[j] + A[3 * i + 1] * B[3 + j] + A[3 * i + 2] * B[6 + j];
   return C;
 }
-const transposeR = (R) => [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]];
+export const transposeR = (R) => [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]];
 // (A ∘ B)(p) = A(B(p))
 export function compose(A, B) { return { R: mulR(A.R, B.R), t: apply(A, B.t) }; }
 export function invert(T) { const Rt = transposeR(T.R); const t = applyR(Rt, T.t); return { R: Rt, t: [-t[0], -t[1], -t[2]] }; }
@@ -97,7 +97,7 @@ export function jacobiEigen(Ain, n) {
   return { values, vectors };
 }
 
-const centroid = (pts) => { const c = [0, 0, 0]; for (const p of pts) { c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; } return [c[0] / pts.length, c[1] / pts.length, c[2] / pts.length]; };
+export const centroid = (pts) => { const c = [0, 0, 0]; for (const p of pts) { c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; } return [c[0] / pts.length, c[1] / pts.length, c[2] / pts.length]; };
 
 // Least-squares rigid transform mapping src[i] -> dst[i] (Horn 1987, unit quaternions).
 export function bestRigid(src, dst) {
@@ -232,7 +232,7 @@ function solve(A, bvec, n) {
 }
 
 // Linearised point-to-plane step (as in Open3D's TransformationEstimationPointToPlane).
-function pointToPlaneStep(P, Q, N) {
+export function pointToPlaneStep(P, Q, N) {
   const A = Array.from({ length: 6 }, () => new Array(6).fill(0)), bv = new Array(6).fill(0);
   for (let i = 0; i < P.length; i++) {
     const p = P[i], n = N[i];
@@ -291,8 +291,8 @@ function localFrame(p, grid, r, outwardFrom) {
   return { n, nb, offset: norm(sub(c, p)) / r };
 }
 
-export function normals(points, grid, r = 0.12) {
-  const o = centroid(points);
+export function normals(points, grid, r = 0.12, origin = null) {
+  const o = origin ?? centroid(points);
   return points.map((p) => localFrame(p, grid, r, o)?.n ?? [0, 0, 1]);
 }
 
@@ -403,7 +403,7 @@ function ppfKey(p1, n1, p2, n2, dStep, aStep) {
   const d = sub(p2, p1), len = norm(d);
   return [Math.floor(len / dStep), Math.floor(angle(n1, d) / aStep), Math.floor(angle(n2, d) / aStep), Math.floor(angle(n1, n2) / aStep)].join(",");
 }
-function pairFrame(p1, n1, p2) {
+export function pairFrame(p1, n1, p2) {
   const x = n1, d = sub(p2, p1), dp = dot(d, x);
   let y = [d[0] - dp * x[0], d[1] - dp * x[1], d[2] - dp * x[2]];
   const ny = norm(y) || 1; y = [y[0] / ny, y[1] / ny, y[2] / ny];
